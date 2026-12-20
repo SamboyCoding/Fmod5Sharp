@@ -33,11 +33,11 @@ jobs:
                     name: Fmod5Sharp.nupkg
                     path: Fmod5Sharp/bin/Release/*.nupkg
             -   name: NuGet login
-                if: github.ref_type == 'push' && github.repository == 'SamboyCoding/Fmod5Sharp' && contains(github.event.head_commit.message, '[publish]') == true
+                if: github.event_name == 'push' && github.repository == 'SamboyCoding/Fmod5Sharp' && contains(github.event.head_commit.message, '[publish]') == true
                 id: nuget-login
                 uses: NuGet/login@v1
                 with:
                     user: Samboy063
             -   name: Push to NuGet.org
-                if: github.ref_type == 'push' && github.repository == 'SamboyCoding/Fmod5Sharp' && contains(github.event.head_commit.message, '[publish]') == true
+                if: github.event_name == 'push' && github.repository == 'SamboyCoding/Fmod5Sharp' && contains(github.event.head_commit.message, '[publish]') == true
                 run: dotnet nuget push ./Fmod5Sharp/bin/Release/*.nupkg --source https://api.nuget.org/v3/index.json --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }} --skip-duplicate
