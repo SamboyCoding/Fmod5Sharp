@@ -90,6 +90,12 @@ namespace Fmod5Sharp.FmodTypes
 						sampleMetadata.FrequencyId = fcd.ActualFrequencyId;
 					}
 
+					if (chunks.FirstOrDefault(c => c.ChunkType == FmodSampleChunkType.CHANNELS) is { ChunkData: ChannelChunkData ccd })
+					{
+						sampleMetadata.NumChannels = ccd.NumChannels;
+						sampleMetadata.IsStereo = ccd.NumChannels == 2;
+					}
+
 					sampleMetadata.Chunks = chunks;
 				
 					Samples.Add(sampleMetadata);

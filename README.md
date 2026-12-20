@@ -66,7 +66,7 @@ Alternatively, you can consult the table below:
 |   VAG    |     ❌      |           |                      No games have ever been observed in the wild using this format.                      |
 |  HEVAG   |     ❌      |           |                   Very rarely used - only example I know of is a game for the PS Vita.                    |
 |   XMA    |     ❌      |           |                                         Mostly used on Xbox 360.                                          |
-|   MPEG   |     ❌      |           |                                         Used in some older games.                                         |
+|   MPEG   |     ✔️     |    mp3    |           Mono and stereo supported (multichannel >2ch not supported). Seen in mobile Unity games.        |
 |   CELT   |     ❌      |           |                                      Used in some older indie games.                                      |
 |   AT9    |     ❌      |           |                      Native format for PlayStation Audio, including in Unity games.                       | 
 |   XWMA   |     ❌      |           |                      No games have ever been observed in the wild using this format.                      |

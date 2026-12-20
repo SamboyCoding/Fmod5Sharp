@@ -46,6 +46,16 @@ namespace Fmod5Sharp.FmodTypes
                     data = FmodFadPcmRebuilder.Rebuild(this);
                     fileExtension = "wav";
                     return data.Length > 0;
+                case FmodAudioType.MPEG:
+                    if (Metadata.Channels > 2)
+                    {
+                        data = null;
+                        fileExtension = null;
+                        return false;
+                    }
+                    data = FmodMpegRebuilder.Rebuild(this);
+                    fileExtension = "mp3";
+                    return data.Length > 0;
                 default:
                     data = null;
                     fileExtension = null;

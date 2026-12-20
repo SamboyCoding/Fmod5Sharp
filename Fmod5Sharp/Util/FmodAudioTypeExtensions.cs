@@ -14,6 +14,7 @@ namespace Fmod5Sharp.Util
                 FmodAudioType.GCADPCM => true,
                 FmodAudioType.IMAADPCM => true,
                 FmodAudioType.FADPCM => true,
+                FmodAudioType.MPEG => true,
                 _ => false
             };
 
@@ -27,6 +28,7 @@ namespace Fmod5Sharp.Util
                 FmodAudioType.GCADPCM => "wav",
                 FmodAudioType.IMAADPCM => "wav",
                 FmodAudioType.FADPCM => "wav",
+                FmodAudioType.MPEG => "mp3",
                 _ => null
             };
     }
