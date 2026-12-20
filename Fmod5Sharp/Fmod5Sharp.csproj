@@ -8,7 +8,7 @@
         <Description>Decoder for FMOD 5 sound banks (FSB files)</Description>
         <EmbedUntrackedSources>true</EmbedUntrackedSources>
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-        <IsTrimmable>true</IsTrimmable>
+        <IsTrimmable Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">true</IsTrimmable>
         <LangVersion>11</LangVersion>
         <Nullable>enable</Nullable>
         <PackageId>Fmod5Sharp</PackageId>
@@ -19,18 +19,24 @@
         <PublishRepositoryUrl>true</PublishRepositoryUrl>
         <RepositoryType>git</RepositoryType>
         <RepositoryUrl>https://github.com/SamboyCoding/Fmod5Sharp.git</RepositoryUrl>
-        <TargetFrameworks>net8.0;net9.0;net10.0;netstandard2.0;netstandard2.1</TargetFrameworks>
+        <TargetFrameworks>net10.0;net11.0;netstandard2.0;netstandard2.1</TargetFrameworks>
         <Title>FMOD5 Sharp</Title>
         <Version>3.1.0</Version>
         <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Microsoft.Bcl.Memory" Version="10.0.5" />
-        <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.201" PrivateAssets="All" />
-        <PackageReference Include="NAudio.Core" Version="2.3.0" />
+        <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.101" PrivateAssets="All" />
+        <PackageReference Include="NAudio.Core" Version="2.4.0" />
         <PackageReference Include="OggVorbisEncoder" Version="1.2.2" />
-        <PackageReference Include="System.Text.Json" Version="10.0.5" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+        <PackageReference Include="Microsoft.Bcl.Memory" Version="11.0.1" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0' Or '$(TargetFramework)' == 'netstandard2.1'">
+        <PackageReference Include="System.Text.Json" Version="11.0.1" />
     </ItemGroup>
 
     <ItemGroup>
